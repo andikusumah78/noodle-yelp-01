@@ -17,6 +17,9 @@ def validate(entry: str) -> None:
     lowered = entry.lower()
     for marker in ("http://", "https://", "www.", ".com", ".fun"):
         assert marker not in lowered, f"link-like text not allowed: {marker}"
+    assert all(ch.isprintable() for ch in entry)
+    assert entry.startswith("★"), "Yelp review must open with its star rating"
+    assert "2:07am" in entry, "review must keep its specific late-night detail"
 
 
 def main() -> None:
